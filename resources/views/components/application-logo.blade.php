@@ -1,0 +1,1 @@
+<img src="{{ asset('assets/media/logo.png') }}" {{ $attributes->merge(['class' => 'rounded-full object-cover']) }}>

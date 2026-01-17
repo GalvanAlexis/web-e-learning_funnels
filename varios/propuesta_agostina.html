@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Propuesta Estratégica - Agostina Selva Studio</title>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            :root {
+                --gold: #daad29;
+                --beige: #eae9e7;
+                --brown: #3e350e;
+                --white: #ffffff;
+                --text: #333333;
+            }
+            body {
+                font-family: "Outfit", sans-serif;
+                background-color: var(--beige);
+                color: var(--brown);
+                margin: 0;
+                padding: 0;
+                display: flex;
+                justify-content: center;
+                line-height: 1.6;
+            }
+            .wrapper {
+                max-width: 900px;
+                width: 95%;
+                margin: 40px auto;
+                background: var(--white);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+                border-radius: 20px;
+                overflow: hidden;
+                border: 1px solid rgba(218, 173, 41, 0.2);
+            }
+            header {
+                background: var(--brown);
+                color: var(--gold);
+                padding: 60px 40px;
+                text-align: center;
+            }
+            h1 {
+                font-family: "Playfair Display", serif;
+                font-size: 2.5em;
+                margin: 0;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+            }
+            .subtitle {
+                font-weight: 300;
+                font-size: 1.1em;
+                margin-top: 10px;
+                opacity: 0.8;
+                color: var(--beige);
+            }
+            .content {
+                padding: 40px;
+            }
+            .decision-block {
+                margin-bottom: 40px;
+                padding: 30px;
+                background: rgba(234, 233, 231, 0.3);
+                border-radius: 15px;
+                border-left: 5px solid var(--gold);
+            }
+            h2 {
+                font-family: "Playfair Display", serif;
+                color: var(--brown);
+                margin-top: 0;
+            }
+            .description {
+                margin-bottom: 20px;
+                font-size: 1.05em;
+            }
+            .options {
+                display: flex;
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+            .checkbox-container {
+                display: block;
+                position: relative;
+                padding-left: 35px;
+                margin-bottom: 12px;
+                cursor: pointer;
+                font-size: 1em;
+                user-select: none;
+                background: white;
+                padding: 15px 20px 15px 45px;
+                border-radius: 10px;
+                border: 1px solid #ddd;
+                flex: 1;
+                min-width: 250px;
+                transition: all 0.3s;
+            }
+            .checkbox-container:hover {
+                border-color: var(--gold);
+                transform: translateY(-2px);
+            }
+            .checkbox-container input {
+                position: absolute;
+                opacity: 0;
+                cursor: pointer;
+                height: 0;
+                width: 0;
+            }
+            .checkmark {
+                position: absolute;
+                top: 18px;
+                left: 15px;
+                height: 20px;
+                width: 20px;
+                background-color: #eee;
+                border-radius: 4px;
+            }
+            .checkbox-container:hover input ~ .checkmark {
+                background-color: #ccc;
+            }
+            .checkbox-container input:checked ~ .checkmark {
+                background-color: var(--gold);
+            }
+            .checkmark:after {
+                content: "";
+                position: absolute;
+                display: none;
+            }
+            .checkbox-container input:checked ~ .checkmark:after {
+                display: block;
+            }
+            .checkbox-container .checkmark:after {
+                left: 7px;
+                top: 3px;
+                width: 5px;
+                height: 10px;
+                border: solid white;
+                border-width: 0 3px 3px 0;
+                transform: rotate(45deg);
+            }
+            .badge {
+                display: inline-block;
+                padding: 4px 12px;
+                border-radius: 20px;
+                font-size: 0.8em;
+                background: var(--gold);
+                color: white;
+                margin-bottom: 10px;
+                font-weight: 600;
+            }
+            footer {
+                text-align: center;
+                padding: 30px;
+                background: var(--beige);
+                font-size: 0.9em;
+                color: var(--brown);
+                opacity: 0.7;
+            }
+            .btn-confirm {
+                background: var(--brown);
+                color: var(--gold);
+                border: none;
+                padding: 15px 30px;
+                border-radius: 10px;
+                font-size: 1.1em;
+                font-family: "Outfit", sans-serif;
+                font-weight: 600;
+                cursor: pointer;
+                width: 100%;
+                margin-top: 20px;
+                transition: 0.3s;
+            }
+            .btn-confirm:hover {
+                letter-spacing: 1px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            }
+            .contact-methods {
+                display: flex;
+                gap: 15px;
+                margin-top: 20px;
+                flex-wrap: wrap;
+            }
+            .contact-link {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                text-decoration: none;
+                color: var(--brown);
+                background: white;
+                padding: 12px 20px;
+                border: 1px solid #ddd;
+                border-radius: 10px;
+                transition: all 0.3s ease;
+                font-weight: 500;
+                flex: 1;
+                min-width: 200px;
+            }
+            .contact-link:hover {
+                border-color: var(--gold);
+                background: var(--beige);
+                transform: translateY(-2px);
+            }
+            .contact-link svg {
+                color: var(--gold);
+            }
+        </style>
+    </head>
+    <body>
+        <div class="wrapper">
+            <header>
+                <h1>Agostina Selva Studio</h1>
+                <p class="subtitle">
+                    Propuesta de Decisiones Estratégicas y Próximos Pasos
+                </p>
+            </header>
+
+            <div class="content">
+                <div class="decision-block">
+                    <span class="badge">Decisión 01</span>
+                    <h2>Gestión del Hosting y Dominio</h2>
+                    <p class="description">
+                        Para garantizar la total propiedad y transparencia de tu
+                        negocio digital, recomendamos que estas cuentas estén a
+                        tu nombre personal.
+                    </p>
+                    <div class="options">
+                        <label class="checkbox-container">
+                            Adquirir Hosting propio (Recomendado)
+                            <input type="checkbox" checked />
+                            <span class="checkmark"></span>
+                        </label>
+                        <label class="checkbox-container">
+                            Delegar gestión técnica a AIDO
+                            <input type="checkbox" checked />
+                            <span class="checkmark"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="decision-block">
+                    <span class="badge">Decisión 02</span>
+                    <h2>Seguridad Blindada de Contenidos</h2>
+                    <p class="description">
+                        Tus cursos son tu capital intelectual. Implementaremos
+                        una seguridad que impide que los videos sean descargados
+                        o compartidos sin autorización.
+                    </p>
+                    <div class="options">
+                        <label class="checkbox-container">
+                            Protección con Cloudflare R2
+                            <input type="checkbox" checked />
+                            <span class="checkmark"></span>
+                        </label>
+                        <label class="checkbox-container">
+                            Enlaces temporales por alumno
+                            <input type="checkbox" checked />
+                            <span class="checkmark"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="decision-block">
+                    <span class="badge">Requerimientos</span>
+                    <h2>¿Qué necesitamos de ti para avanzar?</h2>
+
+                    <label class="checkbox-container">
+                        Credenciales de Mercado Pago: Access Token y Public Key
+                        de producción.
+                        <input type="checkbox" />
+                        <span class="checkmark"></span>
+                    </label>
+                    <label class="checkbox-container">
+                        Cuenta de PayPal/Stripe: Si quiere vender
+                        internacionalmente.
+                        <input type="checkbox" />
+                        <span class="checkmark"></span>
+                    </label>
+                    <label class="checkbox-container">
+                        Material Multimedia: Videos originales y fotos de
+                        portada de los cursos.
+                        <input type="checkbox" />
+                        <span class="checkmark"></span>
+                    </label>
+                    <label class="checkbox-container">
+                        Términos y Condiciones: Texto legal básico (política de
+                        reembolso, privacidad, marca, certificados).
+                        <input type="checkbox" />
+                        <span class="checkmark"></span>
+                    </label>
+                </div>
+                <div class="decision-block">
+                    <span class="badge">Ajustes Finales</span>
+                    <h2>Detalles sobre los Cursos</h2>
+                    <label class="checkbox-container">
+                        Titulos, subtitulos y descripciones de los cursos,
+                        <input type="checkbox" />
+                        <span class="checkmark"></span>
+                    </label>
+                    <label class="checkbox-container">
+                        Division de los cursos en modulos y lecciones
+                        <input type="checkbox" />
+                        <span class="checkmark"></span>
+                    </label>
+                    <label class="checkbox-container">
+                        Precios de los cursos
+                        <input type="checkbox" />
+                        <span class="checkmark"></span>
+                    </label>
+                    <label class="checkbox-container">
+                        ¿Comunidad para soporte? (Implementación de
+                        Discord/grupo de whatsapp)
+                        <input type="checkbox" />
+                        <span class="checkmark"></span>
+                    </label>
+                    <label class="checkbox-container">
+                        Referencias de alumnos
+                        <input type="checkbox" />
+                        <span class="checkmark"></span>
+                    </label>
+                </div>
+                <div class="decision-block">
+                    <h2>¿Cómo quieres contactarnos?</h2>
+                    <p class="description">
+                        Recomendamos que expliques tus ideas, dudas y
+                        preferencias mediante audios por Instagram. También
+                        puedes enviarnos texto y archivos por correo
+                        electrónico.
+                    </p>
+
+                    <div class="contact-methods">
+                        <a
+                            href="https://www.instagram.com/aido_agenciaweb/"
+                            target="_blank"
+                            class="contact-link"
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="32"
+                                height="32"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <rect
+                                    x="2"
+                                    y="2"
+                                    width="20"
+                                    height="20"
+                                    rx="5"
+                                    ry="5"
+                                ></rect>
+                                <path
+                                    d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"
+                                ></path>
+                                <line
+                                    x1="17.5"
+                                    y1="6.5"
+                                    x2="17.51"
+                                    y2="6.5"
+                                ></line>
+                            </svg>
+                            <span>@aido_agenciaweb</span>
+                        </a>
+                        <a
+                            href="https://mail.google.com/mail/u/0/?fs=1&to=aido.agenciaweb@gmail.com&tf=cm"
+                            target="_blank"
+                            class="contact-link"
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="32"
+                                height="32"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <path
+                                    d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                                ></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            <span>aido.agenciaweb@gmail.com</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <footer>
+                AIDO Agencia WEB &middot; Calidad y Exclusividad Digital
+            </footer>
+        </div>
+    </body>
+</html>

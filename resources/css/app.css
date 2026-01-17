@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        @apply bg-brand-beige text-brand-dark-olive font-sans selection:bg-brand-gold selection:text-white;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        @apply font-serif;
+    }
+}
+
+@layer components {
+    .btn-gold {
+        @apply bg-brand-gold text-white px-6 py-3 rounded-full font-bold transition-all duration-300 hover:bg-brand-gold-light hover:scale-105 active:scale-95 shadow-lg hover:shadow-brand-gold/40;
+    }
+
+    .glass-nav {
+        @apply fixed top-0 w-full z-50 transition-all duration-500 backdrop-blur-md border-b border-brand-dark-olive/10;
+    }
+}

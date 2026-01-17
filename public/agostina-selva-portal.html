@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agostina Selva Studio - Portal Educativo</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --color-primary: #3E350E;
+            --color-secondary: #B4A41A;
+            --color-accent: #DAAD29;
+            --color-light: #EAE9E7;
+            --color-brown: #794515;
+            --color-olive: #79792E;
+            --color-neon: #F2DD6C;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--color-light) 0%, #fff 100%);
+            color: var(--color-primary);
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        .header-container {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-brown) 100%);
+            color: var(--color-light);
+            padding: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(242, 221, 108, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+
+        .logo-circle {
+            width: 100px;
+            height: 100px;
+            background: #000;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            cursor: pointer;
+            border: 3px solid var(--color-neon);
+            box-shadow: 0 0 20px rgba(242, 221, 108, 0.6);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .logo-circle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(242, 221, 108, 0.9);
+        }
+
+        .logo-circle::after {
+            content: 'AS';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--color-neon);
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .header-title {
+            font-size: 2rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .header-tagline {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Services Section */
+        .services-section {
+            padding: 4rem 0;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .service-card:hover {
+            border-color: var(--color-neon);
+            box-shadow: 0 0 25px rgba(242, 221, 108, 0.4);
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--color-accent);
+            margin-bottom: 1rem;
+        }
+
+        .service-title {
+            color: var(--color-primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Courses Section */
+        .courses-section {
+            padding: 4rem 0;
+            background: linear-gradient(180deg, #fff 0%, var(--color-light) 100%);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--color-primary);
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--color-accent), var(--color-neon));
+            box-shadow: 0 0 10px var(--color-neon);
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-neon);
+            box-shadow: 0 0 40px rgba(242, 221, 108, 0.5);
+        }
+
+        .course-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-image::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .course-body {
+            padding: 1.5rem;
+        }
+
+        .course-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .course-price {
+            font-size: 1.8rem;
+            color: var(--color-accent);
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .neon-btn {
+            background: linear-gradient(135deg, var(--color-accent), var(--color-secondary));
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(218, 173, 41, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .neon-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px var(--color-neon);
+        }
+
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 25px rgba(0,0,0,0.2);
+            transition: right 0.3s ease;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-brown));
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-toggle {
+            position: fixed;
+            right: 20px;
+            top: 20px;
+            background: linear-gradient(135deg, var(--color-accent), var(--color-neon));
+            color: var(--color-primary);
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(242, 221, 108, 0.6);
+            z-index: 999;
+            transition: all 0.3s ease;
+        }
+
+        .cart-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px var(--color-neon);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #dc3545;
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .cart-item {
+            padding: 1rem;
+            border-bottom: 1px solid var(--color-light);
+        }
+
+        .cart-total {
+            padding: 1.5rem;
+            background: var(--color-light);
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--color-primary);
+        }
+
+        /* Modal Styles */
+        .modal-content {
+            border-radius: 20px;
+            border: 2px solid var(--color-neon);
+            box-shadow: 0 0 40px rgba(242, 221, 108, 0.4);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-brown));
+            color: white;
+            border-radius: 18px 18px 0 0;
+        }
+
+        /* Payment Form */
+        .payment-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .card-visual {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-brown) 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            color: white;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .form-control {
+            border-radius: 10px;
+            border: 2px solid var(--color-light);
+            padding: 0.8rem;
+        }
+
+        .form-control:focus {
+            border-color: var(--color-neon);
+            box-shadow: 0 0 10px rgba(242, 221, 108, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-brown) 100%);
+            color: white;
+            padding: 3rem 0 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-link {
+            color: var(--color-neon);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: white;
+            text-shadow: 0 0 10px var(--color-neon);
+        }
+
+        .social-icon {
+            font-size: 2rem;
+            margin: 0 1rem;
+            color: var(--color-neon);
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            transform: scale(1.2);
+            filter: drop-shadow(0 0 10px var(--color-neon));
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+
+            .header-title {
+                font-size: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .course-image {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header-container">
+        <div class="container text-center position-relative">
+            <div class="logo-circle" id="secretLogo"></div>
+            <h1 class="header-title">Agostina Selva Studio</h1>
+            <p class="fw-bold mb-2">Make Up & Nails Studio</p>
+            <p class="header-tagline">
+                make up social | novias | quinceañeras<br>
+                manicuria | esmaltado semipermanente | kapping gel | esculpidas en polygel
+            </p>
+        </div>
+    </header>
+
+    <!-- Services Section -->
+    <section class="services-section">
+        <div class="container">
+            <h2 class="section-title">Nuestros Servicios</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="service-card text-center">
+                        <div class="service-icon">
+                            <i class="bi bi-brush"></i>
+                        </div>
+                        <h3 class="service-title">Manicuria & Esmaltado Semipermanente</h3>
+                        <p class="text-muted">Uñas perfectas que duran semanas</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card text-center">
+                        <div class="service-icon">
+                            <i class="bi bi-gem"></i>
+                        </div>
+                        <h3 class="service-title">Manicuria & Kapping Gel</h3>
+                        <p class="text-muted">Refuerzo y protección profesional</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card text-center">
+                        <div class="service-icon">
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <h3 class="service-title">Pack Completo Premium</h3>
+                        <p class="text-muted">Manicuria, semipermanente y kapping gel</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="courses-section">
+        <div class="container">
+            <h2 class="section-title">Cursos Disponibles</h2>
+            <div class="row" id="coursesGrid">
+                <!-- Courses will be inserted here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Toggle Button -->
+    <button class="cart-toggle" id="cartToggle">
+        <i class="bi bi-cart3"></i>
+        <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3 class="mb-0"><i class="bi bi-cart3"></i> Mi Carrito</h3>
+            <button type="button" class="btn-close btn-close-white" id="closeCart"></button>
+        </div>
+        <div id="cartItems">
+            <div class="text-center p-5 text-muted">
+                <i class="bi bi-cart-x" style="font-size: 3rem;"></i>
+                <p class="mt-3">Tu carrito está vacío</p>
+            </div>
+        </div>
+        <div class="cart-total">
+            Total: $<span id="cartTotal">0</span>
+        </div>
+        <div class="p-3">
+            <button class="neon-btn w-100" id="checkoutBtn" disabled>
+                <i class="bi bi-credit-card"></i> Pagar con Tarjeta
+            </button>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-shield-lock"></i> Panel de Administración</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Usuario</label>
+                            <input type="text" class="form-control" placeholder="Ingrese usuario">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Contraseña</label>
+                            <input type="password" class="form-control" placeholder="Ingrese contraseña">
+                        </div>
+                        <button type="submit" class="neon-btn w-100">Ingresar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Course Detail Modal -->
+    <div class="modal fade" id="courseModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="courseModalTitle"></h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="courseModalBody"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="neon-btn" id="addToCartFromModal">
+                        <i class="bi bi-cart-plus"></i> Agregar al Carrito
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal fade" id="paymentModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-credit-card"></i> Pago con Tarjeta</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="payment-section">
+                        <div class="card-visual">
+                            <div class="mb-3">
+                                <small class="text-uppercase">Número de tarjeta</small>
+                                <h4 id="cardNumberDisplay">•••• •••• •••• ••••</h4>
+                            </div>
+                            <div class="row">
+                                <div class="col-8">
+                                    <small class="text-uppercase">Titular</small>
+                                    <p class="mb-0 fw-bold" id="cardNameDisplay">NOMBRE APELLIDO</p>
+                                </div>
+                                <div class="col-4">
+                                    <small class="text-uppercase">Vence</small>
+                                    <p class="mb-0 fw-bold" id="cardExpiryDisplay">MM/AA</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form id="paymentForm">
+                            <div class="mb-3">
+                                <label class="form-label">Número de Tarjeta</label>
+                                <input type="text" class="form-control" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Nombre del Titular</label>
+                                <input type="text" class="form-control" id="cardName" placeholder="NOMBRE APELLIDO">
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Fecha de Vencimiento</label>
+                                    <input type="text" class="form-control" id="cardExpiry" placeholder="MM/AA" maxlength="5">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">CVV</label>
+                                    <input type="text" class="form-control" id="cardCVV" placeholder="123" maxlength="3">
+                                </div>
+                            </div>
+                            <div class="alert alert-info">
+                                <i class="bi bi-info-circle"></i> Total a pagar: $<span id="paymentTotal">0</span>
+                            </div>
+                            <button type="submit" class="neon-btn w-100">
+                                <i class="bi bi-check-circle"></i> Confirmar Pago
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center p-5">
+                    <i class="bi bi-check-circle-fill text-success" style="font-size: 5rem;"></i>
+                    <h3 class="mt-4 mb-3">¡Pago Exitoso!</h3>
+                    <p class="text-muted">Tu inscripción ha sido confirmada. Recibirás un email con los detalles del curso.</p>
+                    <button type="button" class="neon-btn mt-3" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>Contacto</h5>
+                    <p>
+                        <i class="bi bi-whatsapp"></i>
+                        <a href="https://wa.me/5491168218169" class="footer-link" target="_blank">
+                            +54 9 11 6821-8169
+                        </a>
+                    </p>
+                </div>
+                <div class="col-md-4 mb-4 text-center">
+                    <h5>Síguenos</h5>
+                    <a href="https://www.instagram.com/agostinaselvastudio/" target="_blank" class="social-icon">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+                </div>
+                <div class="col-md-4 mb-4 text-end">
+                    <h5>Diseñado por</h5>
+                    <p class="mb-0">
+                        <strong class="footer-link">AIDO</strong><br>
+                        <small>Agencia Web en Buenos Aires</small>
+                    </p>
+                </div>
+            </div>
+            <div class="text-center mt-4 pt-4 border-top border-secondary">
+                <small>&copy; 2024 Agostina Selva Studio. Todos los derechos reservados.</small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Courses Data
+        const courses = [
+            {
+                id: 1,
+                title: 'Esmaltado Semipermanente Profesional',
+                description: 'Aprende todas las técnicas de esmaltado semipermanente desde cero. Incluye teoría del color, preparación de uñas, aplicación perfecta y acabados profesionales.',
+                price: 45000,
+                icon: '💅'
+            },
+            {
+                id: 2,
+                title: 'Kapping Gel Avanzado',
+                description: 'Domina la técnica de kapping gel para reforzar y proteger las uñas naturales. Aprende a crear extensiones y formas perfectas.',
+                price: 52000,
+                icon: '✨'
+            },
+            {
+                id: 3,
+                title: 'Esculpidas en Polygel',
+                description: 'Técnica moderna de esculpido con polygel. Aprende a crear uñas esculpidas resistentes y de aspecto natural.',
+                price: 58000,
+                icon: '💎'
+            },
+            {
+                id: 4,
+                title: 'Nail Art & Diseños Creativos',
+                description: 'Desarrolla tu creatividad con técnicas de nail art, diseños con gel, acrílicos, y tendencias actuales en decoración de uñas.',
+                price: 40000,
+                icon: '🎨'
+            },
+            {
+                id: 5,
+                title: 'Manicuria Rusa Profesional',
+                description: 'Aprende la técnica de manicuria rusa perfecta. Preparación impecable de cutículas y técnicas de pulido para resultados de lujo.',
+                price: 48000,
+                icon: '👑'
+            },
+            {
+                id: 6,
+                title: 'Curso Completo Pro',
+                description: 'Pack completo que incluye todos los cursos: semipermanente, kapping gel, polygel, nail art y manicuria rusa. Conviértete en una profesional integral.',
+                price: 180000,
+                icon: '🌟'
+            }
+        ];
+
+        // Shopping Cart
+        let cart = [];
+        let logoClickCount = 0;
+        let clickTimeout;
+
+        // Initialize courses grid
+        function initCourses() {
+            const grid = document.getElementById('coursesGrid');
+            grid.innerHTML = courses.map(course => `
+                <div class="col-md-6 col-lg-4">
+                    <div class="course-card" onclick="showCourseDetail(${course.id})">
+                        <div class="course-image">
+                            <span>${course.icon}</span>
+                        </div>
+                        <div class="course-body">
+                            <h3 class="course-title">${course.title}</h3>
+                            <p class="course-price">$${course.price.toLocaleString('es-AR')}</p>
+                            <button class="neon-btn w-100" onclick="event.stopPropagation(); addToCart(${course.id})">
+                                <i class="bi bi-cart-plus"></i> Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Show course detail
+        function showCourseDetail(courseId) {
+            const course = courses.find(c => c.id === courseId);
+            if (!course) return;
+
+            document.getElementById('courseModalTitle').innerHTML = `${course.icon} ${course.title}`;
+            document.getElementById('courseModalBody').innerHTML = `
+                <div class="text-center mb-4">
+                    <div style="font-size: 5rem;">${course.icon}</div>
+                </div>
+                <p class="lead">${course.description}</p>
+                <div class="alert alert-warning">
+                    <h4 class="mb-0">Precio: $${course.price.toLocaleString('es-AR')}</h4>
+                </div>
+                <ul class="list-unstyled">
+                    <li><i class="bi bi-check-circle text-success"></i> Material de estudio incluido</li>
+                    <li><i class="bi bi-check-circle text-success"></i> Certificado profesional</li>
+                    <li><i class="bi bi-check-circle text-success"></i> Soporte post-curso</li>
+                    <li><i class="bi bi-check-circle text-success"></i> Acceso a comunidad privada</li>
+                </ul>
+            `;
+
+            document.getElementById('addToCartFromModal').onclick = () => {
+                addToCart(courseId);
+                bootstrap.Modal.getInstance(document.getElementById('courseModal')).hide();
+            };
+
+            new bootstrap.Modal(document.getElementById('courseModal')).show();
+        }
+
+        // Add to cart
+        function addToCart(courseId) {
+            const course = courses.find(c => c.id === courseId);
+            if (!course) return;
+
+            const existingItem = cart.find(item => item.id === courseId);
+            if (existingItem) {
+                alert('Este curso ya está en tu carrito');
+                return;
+            }
+
+            cart.push({ ...course, quantity: 1 });
+            updateCart();
+
+            // Visual feedback
+            const badge = document.getElementById('cartBadge');
+            badge.style.transform = 'scale(1.5)';
+            setTimeout(() => badge.style.transform = 'scale(1)', 300);
+        }
+
+        // Update cart
+        function updateCart() {
+            const cartItems = document.getElementById('cartItems');
+            const cartBadge = document.getElementById('cartBadge');
+            const cartTotal = document.getElementById('cartTotal');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="text-center p-5 text-muted">
+                        <i class="bi bi-cart-x" style="font-size: 3rem;"></i>
+                        <p class="mt-3">Tu carrito está vacío</p>
+                    </div>
+                `;
+                checkoutBtn.disabled = true;
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h6 class="mb-1">${item.title}</h6>
+                                <p class="text-muted small mb-0">$${item.price.toLocaleString('es-AR')}</p>
+                            </div>
+                            <button class="btn btn-sm btn-outline-danger" onclick="removeFromCart(${item.id})">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+                checkoutBtn.disabled = false;
+            }
+
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            cartBadge.textContent = cart.length;
+            cartTotal.textContent = total.toLocaleString('es-AR');
+        }
+
+        // Remove from cart
+        function removeFromCart(courseId) {
+            cart = cart.filter(item => item.id !== courseId);
+            updateCart();
+        }
+
+        // Cart toggle
+        document.getElementById('cartToggle').addEventListener('click', () => {
+            document.getElementById('cartSidebar').classList.add('active');
+        });
+
+        document.getElementById('closeCart').addEventListener('click', () => {
+            document.getElementById('cartSidebar').classList.remove('active');
+        });
+
+        // Checkout
+        document.getElementById('checkoutBtn').addEventListener('click', () => {
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            document.getElementById('paymentTotal').textContent = total.toLocaleString('es-AR');
+            document.getElementById('cartSidebar').classList.remove('active');
+            new bootstrap.Modal(document.getElementById('paymentModal')).show();
+        });
+
+        // Secret logo click (5 clicks to show login)
+        document.getElementById('secretLogo').addEventListener('click', () => {
+            logoClickCount++;
+
+            clearTimeout(clickTimeout);
+            clickTimeout = setTimeout(() => {
+                logoClickCount = 0;
+            }, 2000);
+
+            if (logoClickCount === 5) {
+                new bootstrap.Modal(document.getElementById('loginModal')).show();
+                logoClickCount = 0;
+            }
+        });
+
+        // Card number formatting
+        document.getElementById('cardNumber').addEventListener('input', (e) => {
+            let value = e.target.value.replace(/\s/g, '');
+            let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+            e.target.value = formattedValue;
+            document.getElementById('cardNumberDisplay').textContent = formattedValue || '•••• •••• •••• ••••';
+        });
+
+        // Card name
+        document.getElementById('cardName').addEventListener('input', (e) => {
+            document.getElementById('cardNameDisplay').textContent = e.target.value.toUpperCase() || 'NOMBRE APELLIDO';
+        });
+
+        // Card expiry formatting
+        document.getElementById('cardExpiry').addEventListener('input', (e) => {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.slice(0, 2) + '/' + value.slice(2, 4);
+            }
+            e.target.value = value;
+            document.getElementById('cardExpiryDisplay').textContent = value || 'MM/AA';
+        });
+
+        // Payment form submission
+        document.getElementById('paymentForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Hide payment modal
+            bootstrap.Modal.getInstance(document.getElementById('paymentModal')).hide();
+
+            // Show success modal
+            setTimeout(() => {
+                new bootstrap.Modal(document.getElementById('successModal')).show();
+
+                // Clear cart
+                cart = [];
+                updateCart();
+
+                // Reset form
+                e.target.reset();
+                document.getElementById('cardNumberDisplay').textContent = '•••• •••• •••• ••••';
+                document.getElementById('cardNameDisplay').textContent = 'NOMBRE APELLIDO';
+                document.getElementById('cardExpiryDisplay').textContent = 'MM/AA';
+            }, 300);
+        });
+
+        // Initialize
+        initCourses();
+    </script>
+</body>
+</html>
